@@ -1,5 +1,10 @@
-// Load Winsock before Open CASCADE disables the Windows NLS declarations used by Boost.Asio.
-#include <httplib.h>
+#ifdef _WIN32
+// Open CASCADE disables the Windows NLS declarations used by Boost.Asio.
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <winsock2.h>
+#endif
 
 #include "HttpSlicerApi.hpp"
 #include "slic3r/GUI/BackgroundSlicingProcess.hpp"
@@ -13,6 +18,11 @@
 #endif
 
 #include <wx/app.h>
+
+// cpp-httplib is a header-only library
+// Download from: https://github.com/yhirose/cpp-httplib
+// Place httplib.h in deps or include path
+#include <httplib.h>
 
 #include <sstream>
 
