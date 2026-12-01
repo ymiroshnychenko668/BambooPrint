@@ -3,6 +3,7 @@ name: Build all
 on:
   push:
     branches:
+     - main
      - master
     paths:
      - 'deps/**'
@@ -16,6 +17,7 @@ on:
 
   pull_request:
     branches:
+     - main
      - master
     paths:
      - 'deps/**'
